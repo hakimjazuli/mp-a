@@ -465,6 +465,21 @@ export class MpA extends HTMLAnchorElement {
 			});
 		});
 	};
+	/**
+	 * @description
+	 * - manually change current route, then push to history;
+	 * - available only after 'DOMContentLoaded';
+	 * @param {string} path
+	 * @example
+	 * function routeChange (path) {
+	 * 	window['is-mp-a'].MpA.manualRouteChange(path);
+	 * }
+	 * // after DOMContentLoaded event is triggered
+	 * routeChange('/new-route');
+	 */
+	static manualRouteChange = (path) => {
+		MpA.#routeChangeCall(path, true);
+	};
 	static #mpaID = 'is-mp-a';
 	static #notMpA = 'not-mp-a';
 	/**

@@ -478,6 +478,27 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 ```
 
+#### reference: `MpA.manualRouteChange`
+
+- manually change current route, then push to history;
+- available only after 'DOMContentLoaded';
+
+```js
+/**
+ * @param {string} path
+ */
+```
+
+- <i>example</i>:
+
+```js
+function routeChange(path) {
+  window["is-mp-a"].MpA.manualRouteChange(path);
+}
+// after DOMContentLoaded event is triggered
+routeChange("/new-route");
+```
+
 *) <sub>[go to exported-api-and-type-list](#exported-api-and-type-list)</sub>
 
 ---
