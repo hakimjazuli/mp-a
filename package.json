@@ -1,7 +1,7 @@
 {
   "name": "@hakim_jazuli/mp-a",
   "module": "./generated/vivth/exports/all.mjs",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "type": "module",
   "main": "./generated/vivth/exports/all.mjs",
   "devDependencies": {
