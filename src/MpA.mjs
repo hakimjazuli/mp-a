@@ -23,7 +23,7 @@ export class MpA extends HTMLAnchorElement {
 	 * @returns {void}
 	 */
 	static #prefetch = (ev) => {
-		const anchorElement = MpA.#getClosestValidMpAAnchor(ev);
+		const anchorElement = MpA.#getClosestAnchor(ev);
 		if (!anchorElement) {
 			return;
 		}
@@ -158,7 +158,12 @@ export class MpA extends HTMLAnchorElement {
 	 */
 	static #onclick = (anchorElement, event) => {
 		const href = anchorElement.href;
-		if (!MpA.#isInternal(href)) {
+		if (
+			/**
+			 * - isAnchorValidMpA has preventDefault caller;
+			 */
+			!MpA.#isAnchorValidMpA(anchorElement, href, event)
+		) {
 			return;
 		}
 		event.preventDefault();
@@ -486,21 +491,35 @@ export class MpA extends HTMLAnchorElement {
 	 * @param {Event} ev
 	 * @returns {void|HTMLAnchorElement}
 	 */
-	static #getClosestValidMpAAnchor = (ev) => {
+	static #getClosestAnchor = (ev) => {
 		const target = ev.target;
 		if (!target || !(target instanceof Element)) {
 			return;
 		}
 		const anchorElement = target.closest('a');
-		if (
-			!anchorElement ||
-			anchorElement.hasAttribute(MpA.#notMpA) ||
-			anchorElement.getAttribute('href')?.startsWith('#') ||
-			anchorElement.getAttribute('is') == 'mp-a'
-		) {
+		if (!anchorElement) {
 			return;
 		}
 		return anchorElement;
+	};
+	/**
+	 * @param {HTMLAnchorElement} anchorElement
+	 * @param {string} href
+	 * @param {Event} event
+	 * @returns {boolean}
+	 */
+	static #isAnchorValidMpA = (anchorElement, href, event) => {
+		if (!MpA.#isInternal(href)) {
+			/**
+			 * - doesn't call .preventDefault because it is external;
+			 */
+			return false;
+		}
+		const isValid = !anchorElement.hasAttribute(MpA.#notMpA) && !href.startsWith('#');
+		if (!isValid) {
+			event.preventDefault();
+		}
+		return isValid;
 	};
 	static {
 		const mpaID = MpA.#mpaID;
@@ -518,7 +537,7 @@ export class MpA extends HTMLAnchorElement {
 		const notMpA = MpA.#notMpA;
 		MpA.#chainAddEvent(document, MpA.#prefetch, 'mousedown', 'keydown');
 		document.addEventListener('click', (ev) => {
-			const anchorElement = MpA.#getClosestValidMpAAnchor(ev);
+			const anchorElement = MpA.#getClosestAnchor(ev);
 			if (!anchorElement) {
 				return;
 			}

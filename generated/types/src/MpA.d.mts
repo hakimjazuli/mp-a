@@ -76,4 +76,17 @@ export declare class MpA extends HTMLAnchorElement {
     static routerErrorDocString: string;
     connectedCallback(): void;
     disconnectedCallback(): void;
+    /**
+     * @description
+     * - manually change current route, then push to history;
+     * - available only after 'DOMContentLoaded';
+     * @param {string} path
+     * @example
+     * function routeChange (path) {
+     * 	window['is-mp-a'].MpA.manualRouteChange(path);
+     * }
+     * // after DOMContentLoaded event is triggered
+     * routeChange('/new-route');
+     */
+    static manualRouteChange: (path: string) => void;
 }
