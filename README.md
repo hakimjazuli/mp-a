@@ -176,19 +176,19 @@ runtime assets needed to activate the engine::
     }
   </style>
   <div class="cs-s">red</div>
-  <style target="prev">
+  <style scope="prev">
     --scope {
       backround: red;
     }
   </style>
-  <style target="next">
+  <style scope="next">
     --scope {
       backround: blue;
     }
   </style>
   <div class="cs-s">blue</div>
   <div class="cs-s">
-    <style target="parent">
+    <style scope="parent">
       --scope {
         backround: cyan;
       }
