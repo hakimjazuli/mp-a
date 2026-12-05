@@ -10,7 +10,7 @@
  * </cs-s>
  * ```
  * - slightly more efficient then [IsCsS](#iscss);
- * >- skip the initial pre replaced `--target` and `--name` from being parsed by css enigine;
+ * >- skip the initial pre replaced `__varname` and `--varname` from being parsed by css enigine;
  * - however you might need additional setup for
  * >- your `IDE` to recognise the css string; OR
  * >- your `build tools` to recognise the css string;

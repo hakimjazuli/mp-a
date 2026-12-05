@@ -177,19 +177,19 @@ runtime assets needed to activate the engine::
   </style>
   <div class="cs-s">red</div>
   <style target="prev">
-    :target {
+    --scope {
       backround: red;
     }
   </style>
   <style target="next">
-    :target {
+    --scope {
       backround: blue;
     }
   </style>
   <div class="cs-s">blue</div>
   <div class="cs-s">
     <style target="parent">
-      :target {
+      --scope {
         backround: cyan;
       }
     </style>
@@ -241,7 +241,7 @@ runtime assets needed to activate the engine::
 
 - slightly more efficient then [IsCsS](#iscss);
 
-> - skip the initial pre replaced `--target` and `--name` from being parsed by css enigine;
+> - skip the initial pre replaced `__varname` and `--varname` from being parsed by css enigine;
 
 - however you might need additional setup for
 
